@@ -32,10 +32,10 @@ const MAIN: Item[] = [
   { to: '/admin/promocoes', label: 'Promoções', icon: 'etiqueta' },
 ]
 const MORE: Item[] = [
-  { to: '/admin/cartaz', label: 'Cartaz do início', icon: 'olho' },
   { to: '/admin/categorias', label: 'Categorias', icon: 'lista' },
-  { to: '/admin/midia', label: 'Vídeos e fotos', icon: 'video' },
+  { to: '/admin/midia', label: 'Mídia e carrossel', icon: 'video' },
   { to: '/admin/contactos', label: 'Contactos', icon: 'telefone' },
+  { to: '/admin/ajuda', label: 'Ajuda', icon: 'lista' },
 ]
 
 function Gate({ onEnter }: { onEnter: () => void }) {

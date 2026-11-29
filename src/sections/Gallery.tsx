@@ -2,7 +2,7 @@ import { MediaCarousel } from '../components/MediaCarousel'
 import { mediaAt, useMedia } from '../lib/promos'
 
 /**
- * Fotografias e vídeos geridos em "Vídeos e fotos" no painel, no sítio que a empresa escolheu:
+ * Fotografias e vídeos geridos em "Mídia e carrossel" no painel, no sítio que a empresa escolheu:
  * 'inicio' (secção na página inicial), 'topo' (por baixo do cartaz), 'produtos' (lista) ou 'produto:<id>'.
  * Só aparece se houver itens ativos para esse sítio.
  */

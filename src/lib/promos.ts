@@ -29,14 +29,12 @@ export function useMedia() {
 /** Onde um vídeo ou fotografia pode aparecer (além de 'produto:<id>', para um produto em concreto). */
 export type PlaceKind = 'imagem' | 'video' | 'youtube'
 
-/** Medidas recomendadas: o cartaz é largo (5:2), os carrosséis 3:2, o pop-up quadrado. */
+/** Medidas recomendadas: o cartaz é largo (5:2), os carrosséis 3:2. */
 export const SIZE_CARTAZ = '5:2 · 2000 × 800 px'
 export const SIZE_CARROSSEL = '3:2 · 1500 × 1000 px'
-export const SIZE_POPUP = '1:1 · 1080 × 1080 px'
 
 export const MEDIA_PLACES: { id: string; label: string; hint: string; size: string; kinds?: PlaceKind[] }[] = [
   { id: 'cartaz', label: 'Cartaz principal (banner)', hint: 'No lugar do cartaz grande do início, a passar uns atrás dos outros. Fotografias ou vídeos curtos do telemóvel (sem som).', size: SIZE_CARTAZ, kinds: ['imagem', 'video'] },
-  { id: 'popup', label: 'Pop-up', hint: 'Abre por cima do site, uma vez por visita, uns segundos depois de o cliente entrar. Fotografia ou vídeo do telemóvel.', size: SIZE_POPUP, kinds: ['imagem', 'video'] },
   { id: 'topo', label: 'Topo da página inicial', hint: 'Logo por baixo do cartaz e dos botões', size: SIZE_CARROSSEL },
   { id: 'destaques', label: 'Antes dos produtos em destaque', hint: 'Na página inicial, mesmo antes dos cartões dos produtos em destaque', size: SIZE_CARROSSEL },
   { id: 'inicio', label: 'Página inicial (mais abaixo)', hint: 'Na secção “O nosso trabalho”', size: SIZE_CARROSSEL },
@@ -46,7 +44,7 @@ export const MEDIA_PLACES: { id: string; label: string; hint: string; size: stri
   { id: 'contacto', label: 'Pedir cotação', hint: 'No início da página do formulário', size: SIZE_CARROSSEL },
 ]
 
-/** Se um sítio aceita este tipo (o cartaz e o pop-up não aceitam YouTube). */
+/** Se um sítio aceita este tipo (o cartaz não aceita YouTube). */
 export function placeAccepts(where: string, tipo?: string): boolean {
   const kinds = MEDIA_PLACES.find((p) => p.id === where)?.kinds
   return !kinds || !tipo || (kinds as string[]).includes(tipo)

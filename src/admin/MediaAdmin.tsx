@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { useRef, useState } from 'react'
 import { MEDIA_PLACES, mediaPlaces, placeAccepts, safeLink, useMedia, youtubeId } from '../lib/promos'
 import { useCategories } from '../lib/categories'
@@ -12,6 +11,7 @@ import { Ico } from '../components/Ico'
 import { useFeedback } from './feedback'
 import { Choice, Empty, Field, Modal, PageTitle, Panel, Switch } from './ui'
 import { PlacesMap } from './PlacesMap'
+import { CartazSection } from './CartazAdmin'
 import { CarouselSettingsPanel, LinkSelect } from './mediaShared'
 
 const KIND_LABEL: Record<MediaKind, string> = { imagem: 'Fotografia', video: 'Vídeo do telemóvel', youtube: 'Vídeo do YouTube' }
@@ -129,12 +129,17 @@ export default function MediaAdmin() {
   const file = useRef<HTMLInputElement>(null)
   const videoFile = useRef<HTMLInputElement>(null)
 
-  const move = (i: number, d: number) =>
+  // a lista de baixo mostra o que não é só do cartaz (esse gere-se em cima)
+  const isOther = (m: MediaItem) => mediaPlaces(m).some((p) => p !== 'cartaz')
+  const others = items.filter(isOther)
+  const move = (id: string, d: number) =>
     setItems((l) => {
+      const idx = l.findIndex((m) => m.id === id)
+      const order = l.map((m, i) => (isOther(m) ? i : -1)).filter((i) => i >= 0)
+      const other = order[order.indexOf(idx) + d]
+      if (other === undefined) return l
       const n = [...l]
-      const j = i + d
-      if (j < 0 || j >= n.length) return l
-      ;[n[i], n[j]] = [n[j], n[i]]
+      ;[n[idx], n[other]] = [n[other], n[idx]]
       return n
     })
 
@@ -158,26 +163,36 @@ export default function MediaAdmin() {
 
   return (
     <>
-      <PageTitle title="Vídeos e fotos" lead="Fotografias e vídeos dos carrosséis do site, do cartaz principal e do pop-up. Escolha no mapa onde cada um aparece, mude a ordem com as setas e pause o que não quer mostrar." />
-      <p className="note-link">
-        Para mudar só o cartaz grande do início, use a página <Link to="/admin/cartaz">Cartaz do início</Link>: é mais simples.
-      </p>
+      <PageTitle
+        title="Mídia e carrossel"
+        lead="Tudo o que passa em carrossel no site: o cartaz grande do início e os carrosséis de fotografias e vídeos das outras páginas. As promoções e os pop-ups ficam em Promoções."
+      />
+      <nav className="msec__nav" aria-label="Nesta página">
+        <a href="#cartaz">1. Cartaz do início</a>
+        <a href="#carrosseis">2. Outros carrosséis</a>
+        <a href="#como-passa">3. Como passa</a>
+      </nav>
 
-      <CarouselSettingsPanel />
+      <CartazSection />
 
-      {items.some((m) => m.ativo) && (
-        <Panel title="Em rotação automática">
+      <h2 className="msec" id="carrosseis">
+        <Ico name="video" size={20} /> Outros carrosséis (fotografias e vídeos pelo site)
+      </h2>
+      <p className="muted msec__lead">Escolha no mapa em que páginas cada fotografia ou vídeo aparece. Também pode pôr aqui um vídeo do YouTube.</p>
+
+      {others.some((m) => m.ativo) && (
+        <Panel title="Pré-visualização">
           <MediaCarousel />
         </Panel>
       )}
 
       <div className="mstack">
-        <Panel title="Itens do carrossel">
-          {items.length === 0 ? (
+        <Panel title="Fotografias e vídeos">
+          {others.length === 0 ? (
             <Empty title="Ainda não há fotografias nem vídeos" text="Acrescente a primeira fotografia ou vídeo ao lado." />
           ) : (
             <ul className="alist">
-              {items.map((m, i) => (
+              {others.map((m, i) => (
                 <li key={m.id} className={`arow arow--media${m.ativo ? '' : ' is-off'}`}>
                   <span className="arow__thumb">{m.tipo === 'imagem' ? <img src={src(m.url)} alt="" /> : m.tipo === 'video' ? <video src={`${src(m.url)}#t=0.1`} preload="metadata" muted playsInline aria-hidden="true" /> : <Ico name="video" size={24} />}</span>
                   <div className="arow__main">
@@ -191,10 +206,10 @@ export default function MediaAdmin() {
                     <button type="button" className="btn btn--line btn--sm" onClick={() => setEditing(m)}>
                       Editar
                     </button>
-                    <button type="button" className="icon" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Subir ${m.titulo}`} title="Subir">
+                    <button type="button" className="icon" onClick={() => move(m.id, -1)} disabled={i === 0} aria-label={`Subir ${m.titulo}`} title="Subir">
                       <Ico name="cima" size={18} />
                     </button>
-                    <button type="button" className="icon" onClick={() => move(i, 1)} disabled={i === items.length - 1} aria-label={`Descer ${m.titulo}`} title="Descer">
+                    <button type="button" className="icon" onClick={() => move(m.id, 1)} disabled={i === others.length - 1} aria-label={`Descer ${m.titulo}`} title="Descer">
                       <Ico name="baixo" size={18} />
                     </button>
                     <button
@@ -323,6 +338,11 @@ export default function MediaAdmin() {
           </form>
         </Panel>
       </div>
+      <h2 className="msec" id="como-passa">
+        <Ico name="lista" size={20} /> Como passa o carrossel
+      </h2>
+      <CarouselSettingsPanel />
+
       {editing && (
         <Modal title={`Editar: ${editing.titulo}`} onClose={() => setEditing(null)} wide>
           <div className="pform">

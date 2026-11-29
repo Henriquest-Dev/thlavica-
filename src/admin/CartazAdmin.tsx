@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { HeroSlides, useHeroSlides, type Slide } from '../sections/Hero'
 import { SIZE_CARTAZ, saveCarouselSettings, safeLink, useCarouselSettings, useMedia } from '../lib/promos'
 import { VIDEO_MAX_BYTES, humanSize, saveImage, saveVideo } from '../lib/images'
@@ -8,8 +7,8 @@ import { uid } from '../lib/store'
 import type { MediaItem } from '../data/admin'
 import { Ico } from '../components/Ico'
 import { useFeedback } from './feedback'
-import { Empty, Field, Modal, PageTitle, Panel, Switch } from './ui'
-import { CarouselSettingsPanel, LinkSelect } from './mediaShared'
+import { Empty, Field, Modal, Panel, Switch } from './ui'
+import { LinkSelect } from './mediaShared'
 
 /**
  * O cartaz grande do início, num só sítio: ver como está, mudar a ordem, acrescentar fotografias
@@ -30,7 +29,8 @@ function ratioNote(w: number, h: number): string {
     : `Esta imagem é mais comprida do que o cartaz (${w} × ${h}). Vai ser cortada dos lados: veja na pré-visualização se o importante fica à vista.`
 }
 
-export default function CartazAdmin() {
+/** Secção "Cartaz do início" dentro de Mídia e carrossel. */
+export function CartazSection() {
   const [media, setMedia] = useMedia()
   const conf = useCarouselSettings()
   const slides = useHeroSlides()
@@ -104,7 +104,7 @@ export default function CartazAdmin() {
 
   const remove = async (m: MediaItem) => {
     const others = (m.locais ?? []).filter((x) => x !== 'cartaz')
-    if (!(await confirm({ title: `Tirar “${m.titulo}” do cartaz?`, text: others.length ? 'Continua nos outros sítios onde está (Vídeos e fotos).' : 'Deixa de aparecer no site.', confirmLabel: 'Tirar', danger: true }))) return
+    if (!(await confirm({ title: `Tirar “${m.titulo}” do cartaz?`, text: others.length ? 'Continua nos outros carrosséis onde está (mais abaixo nesta página).' : 'Deixa de aparecer no site.', confirmLabel: 'Tirar', danger: true }))) return
     setMedia((l) => (others.length ? l.map((x) => (x.id === m.id ? { ...x, locais: others } : x)) : l.filter((x) => x.id !== m.id)))
     toast('Tirado do cartaz')
   }
@@ -113,10 +113,10 @@ export default function CartazAdmin() {
 
   return (
     <>
-      <PageTitle
-        title="Cartaz do início"
-        lead="O banner grande no topo da página inicial (“Energia solar e bombas de água”). Acrescente fotografias ou vídeos: passam uns atrás dos outros, em carrossel."
-      />
+      <h2 className="msec" id="cartaz">
+        <Ico name="olho" size={20} /> Cartaz do início (carrossel do topo)
+      </h2>
+      <p className="muted msec__lead">O banner grande da página inicial (“Energia solar e bombas de água”). Acrescente fotografias ou vídeos: passam uns atrás dos outros.</p>
 
       <Panel title="Como está agora no site">
         <div className="cz__prev">
@@ -262,12 +262,6 @@ export default function CartazAdmin() {
           }}
         />
       </Panel>
-
-      <CarouselSettingsPanel />
-
-      <p className="note-link">
-        Quer pôr fotografias noutros sítios (pop-up, antes dos produtos em destaque, páginas de produtos…)? Veja o mapa em <Link to="/admin/midia">Vídeos e fotos</Link>.
-      </p>
 
       {edit && (
         <Modal title={`Editar: ${edit.titulo}`} onClose={() => setEdit(null)}>

@@ -26,11 +26,6 @@ const PAGES: Page[] = [
     ],
   },
   {
-    title: 'Pop-up (por cima do site)',
-    popup: true,
-    blocks: [{ label: 'Pop-up', place: 'popup', tall: true }],
-  },
-  {
     title: 'Lista de produtos',
     blocks: [
       { label: 'Menu do site' },

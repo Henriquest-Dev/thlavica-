@@ -144,7 +144,7 @@ export default function Overview() {
               </Link>
             </li>
             <li>
-              <Link to="/admin/cartaz">
+              <Link to="/admin/midia#cartaz">
                 <Ico name="olho" size={20} /> Mudar o cartaz do início
               </Link>
             </li>
@@ -163,7 +163,7 @@ export default function Overview() {
       </div>
 
       {media.some((m) => m.ativo) && (
-        <Panel title="Vídeos e fotos em rotação" action={<Link to="/admin/midia">Gerir</Link>}>
+        <Panel title="Mídia em rotação" action={<Link to="/admin/midia">Gerir</Link>}>
           <MediaCarousel />
         </Panel>
       )}
