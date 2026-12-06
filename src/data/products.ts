@@ -5,6 +5,7 @@
  * `img`: recorte do produto em /public/img/produtos (sem fundo), a partir do anúncio.
  */
 import type { CategoryId } from './site'
+import type { Ficha } from './fichas'
 
 export interface Product {
   id: string
@@ -34,8 +35,10 @@ export interface Product {
   unit?: 'm' | ''
   /** Kit (combo): produtos do catálogo que fazem parte deste produto, com a quantidade de cada um. */
   kit?: { id: string; qtd: number }[]
-  /** Fotografias extra (endereços), até 4, mostradas por baixo da imagem principal na página do produto. */
+  /** Fotografias extra (endereços), até 8, mostradas por baixo da imagem principal na página do produto. */
   gallery?: string[]
+  /** Ficha técnica completa (descrição, condições, características, materiais, opcional, curvas). Sem isto, usa a da série (data/fichas). */
+  ficha?: Ficha
 }
 
 /** Potência em HP de cada potência em kW (para as fichas). */

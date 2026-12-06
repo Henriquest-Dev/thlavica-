@@ -4293,3 +4293,241 @@ a.optional {
     width: 14px;
   }
 }
+
+/* ---------- ficha técnica em secções (página do produto) ---------- */
+.pdp__quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.pdp__quick div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.pdp__quick dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.pdp__quick dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 14.5px;
+}
+.fct {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.fct__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.fct__all {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.fct__sec {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  overflow: hidden;
+}
+.fct__sec + .fct__sec {
+  margin-top: 10px;
+}
+.fct__ht {
+  margin: 0;
+  font-size: inherit;
+}
+.fct__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: #eef2f8;
+  color: var(--navy);
+  font: inherit;
+  font-size: clamp(16px, 1.6vw, 18px);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fct__head:hover {
+  background: #e3e9f3;
+}
+.fct__sec.is-open .fct__head {
+  background: var(--navy);
+  color: #fff;
+}
+.fct__sec.is-open .fct__head::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--amber);
+}
+.fct__head:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
+.fct__chev {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 70%);
+  transition: transform 0.25s ease;
+}
+.fct__sec.is-open .fct__chev {
+  transform: rotate(180deg);
+  background: rgb(255 255 255 / 14%);
+}
+.fct__body {
+  padding: 20px 22px 24px;
+}
+.fct__lead {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.fct__h {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  color: var(--navy);
+}
+.fct__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fct__list li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+.fct__list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--amber);
+}
+.fct__specs {
+  margin-top: 0;
+}
+.fct__tablewrap {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.fct__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.fct__table thead th {
+  padding: 10px 14px;
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+}
+.fct__table tbody th,
+.fct__table td {
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.fct__table tbody th {
+  width: 42%;
+  font-weight: 600;
+  color: var(--navy);
+}
+.fct__table tbody tr:nth-child(even) {
+  background: #f6f8fb;
+}
+.fct__curves {
+  display: grid;
+  gap: 14px;
+}
+.fct__curve {
+  position: relative;
+  display: block;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: zoom-in;
+}
+.fct__curve img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin-inline: auto;
+}
+.fct__zoomtag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fct__curve:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.fct__note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .fct__head {
+    padding: 16px;
+  }
+  .fct__body {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fct__chev,
+  .fct__head {
+    transition: none;
+  }
+}

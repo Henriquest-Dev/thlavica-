@@ -15,6 +15,8 @@ import { kitLines, kitSeparateTotal } from '../lib/kits'
 import { ProductThumb } from '../components/ProductThumb'
 import { Ico } from '../components/Ico'
 import { ImageZoom } from '../components/ImageZoom'
+import { FichaTecnica } from '../components/FichaTecnica'
+import { fichaFor } from '../data/fichas'
 import NotFound from './NotFound'
 
 export default function ProductPage() {
@@ -108,6 +110,16 @@ export default function ProductPage() {
             <h1 className="pdp__title">{p.name}</h1>
             {p.model && <p className="muted">Modelo {p.model}</p>}
             <p className="pdp__summary">{p.summary}</p>
+            {p.specs.length > 0 && (
+              <dl className="pdp__quick">
+                {p.specs.slice(0, 4).map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {(price !== undefined || off > 0) && (
               <div className="pdp__price">
                 {price !== undefined && (
@@ -164,37 +176,10 @@ export default function ProductPage() {
               </section>
             )}
 
-            {p.specs.length > 0 && (
-              <section className="pdp__block" aria-labelledby="specs-t">
-                <h2 id="specs-t" className="h3">
-                  Especificações
-                </h2>
-                <dl className="specs">
-                  {p.specs.map((s) => (
-                    <div key={s.label}>
-                      <dt>{s.label}</dt>
-                      <dd>{s.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            )}
-            {p.includes && p.includes.length > 0 && (
-              <section className="pdp__block" aria-labelledby="incl-t">
-                <h2 id="incl-t" className="h3">
-                  Inclui
-                </h2>
-                <ul className="incl">
-                  {p.includes.map((x) => (
-                    <li key={x}>
-                      <Ico name="visto" size={16} /> {x}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </div>
         </div>
+
+        <FichaTecnica key={p.id} ficha={fichaFor(p)} specs={p.specs} includes={p.includes} name={p.name} />
 
         <MediaSlot where={`produto:${p.id}`} title="Fotografias e vídeos" className="gal-sec--pdp" />
 

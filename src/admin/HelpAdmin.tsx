@@ -142,6 +142,21 @@ const GUIDES: Guide[] = [
     to: '/admin/catalogo',
   },
   {
+    id: 'ficha-tecnica',
+    area: 'produtos',
+    title: 'Ficha técnica completa (como no catálogo DONGYIN)',
+    what: 'Na página do produto, o cliente abre e fecha cinco partes: Descrição, Condições de funcionamento, Características (com materiais), Opcional e Curva de desempenho.',
+    steps: [
+      'Em Produtos, toque em “Editar” no produto e desça até “Ficha técnica (como no catálogo)”.',
+      'As bombas DONGYIN já vêm preenchidas com a ficha da sua série. Só muda se quiser.',
+      'Escreva uma linha por item. Nos materiais, use “Componente: material” (por exemplo, “Impulsor: Plástico POM”).',
+      'Em “Curva de desempenho”, envie as imagens da curva e da tabela (até 6). O cliente pode ampliá-las.',
+      'Guarde. O que ficar vazio não aparece no site.',
+    ],
+    to: '/admin/catalogo',
+    site: '/produtos/parte-hidraulica-4sd6-20',
+  },
+  {
     id: 'opcoes-metro',
     area: 'produtos',
     title: 'Cores (opções) e venda ao metro',

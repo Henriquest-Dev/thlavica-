@@ -4,6 +4,7 @@ import { updateStored, uid } from './store'
 import { cleanOptions } from './variants'
 import { cleanKit } from './kits'
 import { useCatalog, type CatalogProduct } from './catalog'
+import { cleanFicha, fichaFor, fichaOf, type Ficha } from '../data/fichas'
 
 /**
  * Edição do catálogo no painel.
@@ -42,6 +43,53 @@ export interface ProductDraft {
   imgData?: string
   /** Recorte de origem (só leitura, para pré-visualizar). */
   img: string
+  /** Ficha técnica completa, como texto (uma linha por item). */
+  ficha: FichaDraft
+}
+
+export interface FichaDraft {
+  descricao: string
+  aplicacoes: string
+  condicoes: string
+  caracteristicas: string
+  /** "Componente: material", uma por linha. */
+  materiais: string
+  opcional: string
+  curvas: { src: string; alt?: string }[]
+  notaCurvas: string
+}
+
+export const MAX_CURVAS = 6
+
+const lines = (t: string) => t.split('\n').map((x) => x.trim()).filter(Boolean)
+
+export function fichaToDraft(f?: Ficha): FichaDraft {
+  return {
+    descricao: f?.descricao ?? '',
+    aplicacoes: (f?.aplicacoes ?? []).join('\n'),
+    condicoes: (f?.condicoes ?? []).join('\n'),
+    caracteristicas: (f?.caracteristicas ?? []).join('\n'),
+    materiais: (f?.materiais ?? []).map((m) => `${m.parte}: ${m.material}`).join('\n'),
+    opcional: (f?.opcional ?? []).join('\n'),
+    curvas: (f?.curvas ?? []).map((c) => ({ ...c })),
+    notaCurvas: f?.notaCurvas ?? '',
+  }
+}
+
+export function fichaFromDraft(d: FichaDraft): Ficha | undefined {
+  return cleanFicha({
+    descricao: d.descricao,
+    aplicacoes: lines(d.aplicacoes),
+    condicoes: lines(d.condicoes),
+    caracteristicas: lines(d.caracteristicas),
+    materiais: lines(d.materiais).map((l) => {
+      const i = l.indexOf(':')
+      return i > 0 ? { parte: l.slice(0, i).trim(), material: l.slice(i + 1).trim() } : { parte: l, material: '' }
+    }),
+    opcional: lines(d.opcional),
+    curvas: d.curvas.slice(0, MAX_CURVAS),
+    notaCurvas: d.notaCurvas,
+  })
 }
 
 export const MAX_GALLERY = 8
@@ -70,6 +118,7 @@ export const blankDraft = (): ProductDraft => ({
   kit: [],
   unit: '',
   img: '',
+  ficha: fichaToDraft(),
 })
 
 export const draftFromProduct = (p: CatalogProduct): ProductDraft => ({
@@ -94,6 +143,7 @@ export const draftFromProduct = (p: CatalogProduct): ProductDraft => ({
   unit: p.unit === 'm' ? 'm' : '',
   imgData: p.imgData,
   img: p.img,
+  ficha: fichaToDraft(fichaFor(p)),
 })
 
 /** Campos limpos (aparados, sem especificações vazias) prontos a gravar. */
@@ -114,9 +164,13 @@ export function draftFields(d: ProductDraft) {
     featured: d.featured,
     hidden: d.hidden,
     imgData: d.imgData,
+    // só se guarda a ficha se for diferente da ficha de origem da série
+    ficha: sameFicha(fichaFromDraft(d.ficha), fichaOf({ id: d.id })) ? undefined : fichaFromDraft(d.ficha),
     ...priceFields(d),
   }
 }
+
+const sameFicha = (a?: Ficha, b?: Ficha) => JSON.stringify(cleanFicha(a) ?? null) === JSON.stringify(cleanFicha(b) ?? null)
 
 /** Preço e desconto limpos: aceita "15 500,50" ou "15500.5"; sem preço válido não grava nada. */
 export function parsePrice(text: string): number | undefined {
@@ -150,7 +204,7 @@ export function useCatalogEditor() {
         return setCustom((l) => (l.some((x) => x.id === d.id) ? l.map((x) => (x.id === d.id ? prod : x)) : [prod, ...l]))
       }
       // num produto de origem só se guarda a diferença; "vazio" tem de ser escrito (um campo em falta repunha o valor de origem)
-      const edit = { ...f, price: f.price ?? 0, discount: f.discount ?? 0, discountUntil: f.discountUntil ?? '', includes: f.includes ?? [], gallery: f.gallery ?? [], options: f.options ?? [], kit: f.kit ?? [], unit: f.unit ?? ('' as const), brand: f.brand ?? '', model: f.model ?? '' }
+      const edit = { ...f, price: f.price ?? 0, discount: f.discount ?? 0, discountUntil: f.discountUntil ?? '', includes: f.includes ?? [], gallery: f.gallery ?? [], options: f.options ?? [], kit: f.kit ?? [], ficha: f.ficha ?? {}, unit: f.unit ?? ('' as const), brand: f.brand ?? '', model: f.model ?? '' }
       return setOver((o) => ({ ...o, [d.id]: edit }))
     },
     /** Muda só o preço (edição rápida na lista). Texto vazio tira o preço. */

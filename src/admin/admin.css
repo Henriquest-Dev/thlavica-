@@ -2713,3 +2713,46 @@
   padding: 18px;
   color: var(--a-muted);
 }
+/* editor da ficha técnica */
+.fed {
+  margin-bottom: 18px;
+  border: 1px solid var(--a-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.fed > summary {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--navy);
+}
+.fed > summary span {
+  font-size: 13.5px;
+  color: var(--a-muted);
+}
+.fed[open] > summary {
+  border-bottom: 1px solid var(--a-line);
+}
+.fed > :not(summary) {
+  margin-inline: 16px;
+}
+.fed > :last-child {
+  margin-bottom: 16px;
+}
+.fed__note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #eef6ee;
+  color: #1d5e33;
+  font-size: 14px;
+}
+.gal--wide li {
+  width: 150px;
+  height: 110px;
+}
+.gal--wide img {
+  object-fit: contain;
+  background: #fff;
+}

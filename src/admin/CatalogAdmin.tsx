@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { categoryPic, type CategoryId } from '../data/site'
 import { useCategories } from '../lib/categories'
+import { FichaEditor } from './FichaEditor'
+import { fichaOf } from '../data/fichas'
 import { MAX_GALLERY, blankDraft, draftFromProduct, parsePrice, useCatalogEditor, type ProductDraft } from '../lib/catalogEdit'
 import { MAX_KIT_ITEMS, kitSeparateTotal } from '../lib/kits'
 import { money } from '../lib/proposal'
@@ -580,6 +582,10 @@ function ProductForm({ draft, onSave, onClose }: { draft: ProductDraft; onSave: 
 
             <h3 className="sub">O que vem na caixa</h3>
             <IncludesEditor value={d.includes} onChange={(v) => set('includes', v)} />
+
+            <h3 className="sub">Ficha técnica (como no catálogo)</h3>
+            <p className="muted small">As cinco partes que o cliente abre e fecha na página do produto, como no site da DONGYIN.</p>
+            <FichaEditor value={d.ficha} onChange={(v) => set('ficha', v)} fromSeries={Boolean(fichaOf({ id: d.id }))} />
 
             <label className="check">
               <input type="checkbox" checked={d.featured} onChange={(e) => set('featured', e.target.checked)} />
