@@ -1,4 +1,4 @@
-import{l as e,u as t}from"./jsx-runtime-CcirGbcB.js";import{B as n,V as r,rt as i}from"./index-UuESldJI.js";import{n as a,r as o,t as s}from"./fichas-CdFfhk1M.js";var c=e=>e.split(`
+import{l as e,u as t}from"./jsx-runtime-CcirGbcB.js";import{B as n,V as r,rt as i}from"./index-CldRn6qg.js";import{n as a,r as o,t as s}from"./fichas-CdFfhk1M.js";var c=e=>e.split(`
 `).map(e=>e.trim()).filter(Boolean);function l(e){return{descricao:e?.descricao??``,aplicacoes:(e?.aplicacoes??[]).join(`
 `),condicoes:(e?.condicoes??[]).join(`
 `),caracteristicas:(e?.caracteristicas??[]).join(`
